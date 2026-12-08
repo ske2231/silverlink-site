@@ -1627,3 +1627,121 @@ hr {
   color: var(--accent-ink);
   text-decoration-color: var(--accent);
 }
+/* ============================================================
+   Polish pass (2026-12-08) — fixes + warmth, same editorial system
+   ============================================================ */
+
+/* Homepage/thanks used .wrap, which was never defined: sections ran
+   edge-to-edge with no max width. Give it the container measure. */
+.wrap {
+  width: min(var(--maxw), 100% - 3rem);
+  margin-inline: auto;
+}
+
+/* Sticky header so Call / Get Help stay one tap away on a long page */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247, 245, 240, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Buttons: a little lift, a real press */
+.btn {
+  box-shadow: 0 1px 2px rgba(23, 21, 15, 0.12);
+  transition: background 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+.btn:hover { box-shadow: 0 4px 14px rgba(151, 56, 26, 0.22); }
+.btn:active { transform: scale(0.97); box-shadow: none; }
+.btn-ghost { box-shadow: none; }
+
+/* Hero: tighter top, photo band underneath */
+.hero { padding: 4.5rem 0 4rem; }
+.hero .actions { margin-bottom: 0; }
+.hero-facts { margin: 2rem 0 0; }
+.hero-facts strong { color: var(--ink); font-weight: 700; }
+
+.hero-figure { margin: 3.5rem 0 0; }
+.hero-figure img {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  object-position: center 38%;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: 0 24px 48px -28px rgba(23, 21, 15, 0.45);
+}
+.hero-figure figcaption {
+  margin-top: 0.8rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-style: italic;
+  font-family: var(--serif);
+}
+
+/* Rate sheet: rows respond, prices read like prices */
+.rate {
+  border-radius: 3px;
+  transition: background 0.15s ease, border-left-color 0.15s ease;
+}
+.rate:hover {
+  background: var(--card);
+  border-left-color: var(--accent);
+}
+.rate-price {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.rate-price span { font-family: var(--sans); margin-top: 0.2rem; }
+.rate-book { font-size: 0.875rem; padding: 0.2rem 0; }
+
+/* Recent work: three columns instead of one long stack */
+@media (min-width: 901px) {
+  .work-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 0;
+  }
+  .work-item {
+    border-top: 2px solid var(--accent);
+    border-bottom: 0;
+    padding: 1.75rem 2rem 0 0;
+  }
+  .work-item + .work-item {
+    border-left: 1px solid var(--line);
+    padding-left: 2rem;
+  }
+}
+
+/* Dark footer: gives the page a finished edge after the contact section */
+.site-footer {
+  background: var(--ink);
+  border-top: 0;
+  color: var(--on-dark-2);
+}
+.site-footer .brand { color: var(--paper); }
+.footer-brand p, .footer-col p { color: var(--on-dark-2); }
+.footer-col h3 { color: #df9a72; }
+.footer-col a { color: var(--on-dark); }
+.footer-col a:hover { color: #df9a72; }
+.footer-bottom { border-top-color: rgba(242, 237, 226, 0.18); color: var(--on-dark-2); }
+
+/* Small screens */
+@media (max-width: 640px) {
+  .hero { padding: 3rem 0 3rem; }
+  .hero .actions .btn { flex: 1 1 100%; }
+  .hero-figure { margin-top: 2.5rem; }
+  .hero-figure img { aspect-ratio: 4 / 3; }
+  .section { padding: 3.75rem 0; }
+  .contact-form { padding: 1.5rem 1.25rem; }
+}
+.hero-facts li { gap: 0.35rem; white-space: nowrap; }
+.hero-facts li + li::before { margin-right: 1.15rem; }
+.about-figure { margin: 0 0 3rem; }
+.about-figure img { aspect-ratio: 21 / 8; }
+@media (max-width: 640px) { .about-figure img { aspect-ratio: 16 / 10; } }
