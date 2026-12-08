@@ -1,0 +1,93 @@
+---
+import { serviceOptions } from "../data/services";
+---
+
+<form id="request-form" class="contact-form" aria-labelledby="form-title">
+  <h2 id="form-title" class="visually-hidden">Request service</h2>
+  <div class="form-row">
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="phone">Phone <span class="opt">(optional, if you'd rather we call)</span></label>
+    <input id="phone" name="phone" type="tel" autocomplete="tel" />
+  </div>
+
+  <div class="field">
+    <label for="serviceSelect">What do you need?</label>
+    <select id="serviceSelect" name="service" required>
+      {serviceOptions.map((option) => <option value={option}>{option}</option>)}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="details">Tell us about it</label>
+    <textarea
+      id="details"
+      name="details"
+      rows="4"
+      placeholder="What's misbehaving, and since when?"
+    ></textarea>
+  </div>
+
+  <button class="btn" type="submit">Send my request</button>
+  <p class="form-note">
+    Sending opens your email app with the request addressed to SilverLink — nothing is submitted until you press send there.
+  </p>
+</form>
+
+<noscript>
+  <p class="form-note">
+    Your browser has JavaScript off, so the form can't pre-fill your email app. Email
+    <a href="mailto:silverlinkok@gmail.com">silverlinkok@gmail.com</a> or call
+    <a href="tel:+14058772223">(405) 877-2223</a> instead.
+  </p>
+</noscript>
+
+<script>
+  const form = document.getElementById("request-form") as HTMLFormElement | null;
+
+  if (form) {
+    const select = form.querySelector<HTMLSelectElement>("#serviceSelect");
+
+    // Service cards on the home page can pre-fill the form without leaving the page.
+    document.addEventListener("click", (event) => {
+      const link = (event.target as Element).closest?.("a[data-service]") as
+        | HTMLAnchorElement
+        | null;
+      if (!link || !select) return;
+      event.preventDefault();
+      select.value = link.dataset.service ?? "";
+      const target = document.getElementById("contact") ?? form;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Landing on /book/?service=... keeps the offer pre-selected too.
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("service");
+    if (requested && select) select.value = requested;
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get("name") ?? "").trim();
+      const email = String(data.get("email") ?? "").trim();
+      const phone = String(data.get("phone") ?? "").trim();
+      const service = String(data.get("service") ?? "");
+      const details = String(data.get("details") ?? "").trim();
+
+      const subject = encodeURIComponent(`SilverLink request — ${service}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\n\n${details}`,
+      );
+      window.location.href = `mailto:silverlinkok@gmail.com?subject=${subject}&body=${body}`;
+    });
+  }
+</script>

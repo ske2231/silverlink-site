@@ -1,62 +1,60 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { groups } from "../data/services";
 
 const title = "IT Support in Oklahoma City | SilverLink";
 const description =
-  "IT support for small businesses, families, and seniors in Oklahoma City. Managed IT from $99 per user per month, home care from $49, one-time fixes from $79. Remote or on-site.";
+  "IT support for homes and small businesses in Oklahoma City: quick fixes, computer setup, network tune-ups, security hardening, and remote support. Flat prices, posted, plain English.";
+
+const itServices = groups[0].items;
 ---
 
-<BaseLayout title={title} description={description} active="it">
+<BaseLayout title={title} description={description} active="it" path="/it-support/">
   <section class="page-head">
     <div class="container">
       <p class="eyebrow">IT support</p>
       <h1>IT support <em>in Oklahoma City.</em></h1>
       <p class="lede">
-        For small businesses, families, and seniors. Everything — services,
-        pricing, and booking — lives on the home page, so here's the short
-        version of what I handle and what it costs.
+        For homes and small businesses: one problem fixed, a computer set up right, a network that stops dropping out, or the settings that stop the common attacks. Flat prices, posted below.
       </p>
-      <div class="actions" style="margin-top: 2rem;">
-        <a class="btn" href="/#pricing">See full pricing</a>
+      <div class="actions">
+        <a class="btn" href="#services">See the five services</a>
         <a class="btn btn-ghost" href="tel:+14058772223">Call (405) 877-2223</a>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container split">
-      <div>
-        <p class="eyebrow">Small businesses</p>
-        <h2>Your IT, handled.</h2>
-        <p class="muted">
-          One flat price per user covers the stuff that quietly costs you
-          workdays when it breaks.
-        </p>
-        <ul class="checklist">
-          <li>Managed IT for Microsoft 365 or Google Workspace</li>
-          <li>Wi-Fi, network, and printer setup and support</li>
-          <li>Patching, antivirus, and backup monitoring</li>
-          <li>Employee onboarding and offboarding</li>
-          <li>Security and scam protection for the office</li>
-          <li>Vendor wrangling — you deal with your work, not your tech</li>
-        </ul>
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The five IT services</p>
+        <h2>What I do, and what it costs.</h2>
+        <p>Remote or in person across the Oklahoma City metro. Every price is flat and posted before the work starts.</p>
       </div>
 
-      <div>
-        <p class="eyebrow">Families &amp; seniors</p>
-        <h2>Computers that work, and stay working.</h2>
-        <p class="muted">
-          Patient help in plain English, over the screen or in your living room.
-        </p>
-        <ul class="checklist">
-          <li>New computer or phone setup with data transferred</li>
-          <li>Virus and malware removal</li>
-          <li>Wi-Fi tuning so the whole house is covered</li>
-          <li>Smart home, cameras, and printers</li>
-          <li>Backup checks on family photos and documents</li>
-          <li>Scam and fraud protection, set up and watched</li>
-        </ul>
+      <div class="rates">
+        <div class="rate-group">
+          {itServices.map((service) => (
+            <div class="rate">
+              <div>
+                <p class="rate-name">{service.name}</p>
+                <p class="rate-desc">{service.desc}</p>
+              </div>
+              <div class="rate-side">
+                <p class="rate-price">{service.price}<span>{service.unit}</span></p>
+                <a
+                  class="rate-book"
+                  href={`/book/?service=${encodeURIComponent(service.book)}`}
+                >Book →</a>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
+
+      <p class="rate-note">
+        <strong>Not sure which one?</strong> Call or send the short version and I'll tell you what fits. If it's not something I do, I'll say so and point you somewhere that can help.
+      </p>
     </div>
   </section>
 

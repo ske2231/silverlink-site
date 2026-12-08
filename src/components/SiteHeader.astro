@@ -24,17 +24,18 @@ const { active } = Astro.props;
     </button>
 
     <nav class="nav" id="main-nav" aria-label="Primary">
-      <a href="/" aria-current={active === "home" ? "page" : undefined}>IT Support</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/walkthroughs/" aria-current={active === "walkthroughs" ? "page" : undefined}>
-        Walkthroughs
-      </a>
-      <a href="/book/" aria-current={active === "book" ? "page" : undefined}>Book</a>
+      <a href="/#services">Services</a>
+      <a href="/#how">How it works</a>
+      <a href="/#work">Work</a>
+      <a href="/#about">About</a>
+      <a href="/#contact" aria-current={active === "home" ? "location" : undefined}>Contact</a>
+      <a class="mobile-only" href="tel:+14058772223">Call (405) 877-2223</a>
+      <a class="mobile-only" href="mailto:silverlinkok@gmail.com">silverlinkok@gmail.com</a>
     </nav>
 
     <div class="header-right">
       <a class="phone-link" href="tel:+14058772223">(405) 877-2223</a>
-      <a class="btn btn-sm" href="/book/">Get Help</a>
+      <a class="btn btn-sm" href="/#contact">Get Help</a>
     </div>
   </div>
 </header>

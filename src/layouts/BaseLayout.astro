@@ -7,9 +7,10 @@ interface Props {
   title: string;
   description: string;
   active?: "home" | "walkthroughs" | "it" | "book";
+  path?: string;
 }
 
-const { title, description, active } = Astro.props;
+const { title, description, active, path = "/" } = Astro.props;
 
 const schema = {
   "@context": "https://schema.org",
@@ -17,10 +18,10 @@ const schema = {
   "@id": "https://silverlinkok.com/#business",
   name: "SilverLink LLC",
   description:
-    "IT support for small businesses, families, and seniors in the Oklahoma City metro. Managed IT from $99 per user per month; home care plans from $49 per month; one-time fixes from $79.",
+    "IT support, business websites, AI chatbots, realtor walkthrough videos, and AI coaching in Oklahoma City. Flat prices, posted, plain English.",
   url: "https://silverlinkok.com/",
   telephone: "+1-405-877-2223",
-  email: "mk@silverlinkok.com",
+  email: "silverlinkok@gmail.com",
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
@@ -48,24 +49,60 @@ const schema = {
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "IT support and video walkthroughs",
+    name: "IT support, web and AI services, walkthroughs, and coaching",
     itemListElement: [
       {
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Managed IT, per user per month" },
-        price: "99",
+        itemOffered: { "@type": "Service", name: "IT Quick Fix" },
+        price: "69",
         priceCurrency: "USD",
       },
       {
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Home care plan, per month" },
-        price: "49",
+        itemOffered: { "@type": "Service", name: "Computer Setup & Optimize" },
+        price: "129",
         priceCurrency: "USD",
       },
       {
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Remote quick fix, one session" },
-        price: "79",
+        itemOffered: { "@type": "Service", name: "Home Network Tune-Up" },
+        price: "109",
+        priceCurrency: "USD",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Security Hardening" },
+        price: "199",
+        priceCurrency: "USD",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Remote Tech Support" },
+        price: "59",
+        priceCurrency: "USD",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Website for Your Business" },
+        price: "199",
+        priceCurrency: "USD",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "AI Chatbot for Your Business" },
+        price: "599",
+        priceCurrency: "USD",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Realtor Walkthrough Video" },
+        price: "129",
+        priceCurrency: "USD",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "AI Coaching for Professionals" },
+        price: "199",
         priceCurrency: "USD",
       },
     ],
@@ -80,7 +117,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href="https://silverlinkok.com/" />
+    <link rel="canonical" href={`https://silverlinkok.com${path}`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#f7f5f0" />
 
@@ -88,7 +125,7 @@ const schema = {
     <meta property="og:site_name" content="SilverLink" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content="https://silverlinkok.com/" />
+    <meta property="og:url" content={`https://silverlinkok.com${path}`} />
     <meta name="twitter:card" content="summary" />
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />

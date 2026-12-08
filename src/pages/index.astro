@@ -1,438 +1,283 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import RequestForm from "../components/RequestForm.astro";
+import { groups } from "../data/services";
+import { scam, wifi } from "../data/articles";
 
-const title =
-  "SilverLink — IT Support for Small Business, Families & Seniors | Oklahoma City";
+const title = "SilverLink — IT support, websites, AI and walkthroughs in Oklahoma City";
 const description =
-  "Friendly, plain-English IT support in the OKC metro. Managed IT for small businesses from $99 per user per month, home care plans from $49, and one-time fixes from $79. Remote or on-site. Call (405) 877-2223.";
+  "SilverLink LLC: IT support, business websites, AI chatbots, realtor walkthrough videos, and AI coaching in Oklahoma City. Flat prices, posted, plain English. 15+ years, Tier III.";
+
+
 ---
 
 <BaseLayout title={title} description={description} active="home">
-  <!-- ================= HERO ================= -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <p class="eyebrow">Oklahoma City · IT support</p>
-        <h1>IT support you can actually <em>talk to.</em></h1>
-        <p class="lede">
-          I'm MK. I've spent 18 years in IT, and I explain everything in plain
-          English — no jargon, no scripts, no call center. Small business,
-          family, or senior: you'll talk to me on the phone, not a menu.
-        </p>
-
-        <div class="actions">
-          <a class="btn" href="tel:+14058772223">Call or text (405) 877-2223</a>
-          <a class="btn btn-ghost" href="/book/">Send a request</a>
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div class="hero-grid">
+        <div>
+          <p class="where"><span class="dot"></span> Oklahoma City · Remote &amp; on-site</p>
+          <h1>Tech help that <em>just works.</em></h1>
+          <p class="lede">
+            SilverLink is one expert for everything with a power button — computer and Wi-Fi fixes, business websites, AI chatbots, listing videos, and one-on-one AI coaching.
+          </p>
+          <p class="lede-2">
+            Flat prices, posted below. No hourly meter, no geek-speak, no call-center hold music. When you reach out, you get the person who does the work.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#services">See services &amp; prices</a>
+            <a class="btn btn-ghost" href="tel:+14058772223">Call (405) 877-2223</a>
+          </div>
         </div>
 
-        <ul class="hero-facts">
-          <li>CompTIA A+ &amp; Security+</li>
-          <li>Google rated 5.0</li>
-          <li>Oklahoma City</li>
-        </ul>
+        <aside class="hero-side">
+          <p class="side-label">Call or text</p>
+          <a class="side-phone" href="tel:+14058772223">(405) 877-2223</a>
+          <p class="side-note">Mon–Fri 9 AM–6 PM · Sat 10 AM–2 PM</p>
+          <hr />
+          <p class="side-label">Email</p>
+          <p class="side-note"><a href="mailto:silverlinkok@gmail.com">silverlinkok@gmail.com</a></p>
+          <hr />
+          <p class="side-label">Where</p>
+          <p class="side-note">Oklahoma City — remote-first, on-site across the metro.</p>
+        </aside>
       </div>
-
-      <aside class="hero-side">
-        <p class="side-label">Start here</p>
-        <a class="side-phone" href="tel:+14058772223">(405) 877-2223</a>
-        <p class="side-note">
-          Call or text. If it can be fixed remotely, I can usually start the
-          same day.
-        </p>
-        <hr />
-        <p class="side-label">Hours</p>
-        <p class="small" style="margin: 0;">
-          Monday–Friday, 9 AM–6 PM<br />
-          Saturday, 10 AM–2 PM
-        </p>
-        <hr />
-        <p class="side-label">Where</p>
-        <p class="small" style="margin: 0;">
-          On-site across the OKC metro<br />
-          Remote support anywhere
-        </p>
-      </aside>
     </div>
   </section>
 
-  <!-- ================= WHO I WORK WITH ================= -->
-  <section class="section">
-    <div class="container">
+  <section class="section" id="services">
+    <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Who I work with</p>
-        <h2>One person, three kinds of clients</h2>
+        <p class="eyebrow">Services &amp; prices</p>
+        <h2>Nine services. Every price posted.</h2>
         <p>
-          The same promise for all of them: done right, explained kindly, and
-          priced before any work starts.
-        </p>
-      </div>
-
-      <ul class="engagements">
-        <li>
-          <span class="num">01</span>
-          <div>
-            <h3>Small businesses</h3>
-            <p>
-              Your IT, handled. Email, Wi-Fi, printers, backups, and the software
-              everyone uses — one flat price per user, so nobody has to think
-              about it. Starting at $99 per user per month.
-            </p>
-          </div>
-          <a class="more" href="/#pricing">Business pricing →</a>
-        </li>
-        <li>
-          <span class="num">02</span>
-          <div>
-            <h3>Families</h3>
-            <p>
-              Computers that work, and stay working. New machines set up right,
-              Wi-Fi that reaches every room, backups that actually run, and the
-              slow old ones finally made usable. Care plans from $49 a month.
-            </p>
-          </div>
-          <a class="more" href="/#pricing">Home pricing →</a>
-        </li>
-        <li>
-          <span class="num">03</span>
-          <div>
-            <h3>Seniors</h3>
-            <p>
-              Unhurried help in plain English. Phones, tablets, email, video
-              calls with the grandkids, scam protection — and a monthly in-home
-              visit if you want one. No question too small, ever.
-            </p>
-          </div>
-          <a class="more" href="/#pricing">Senior care →</a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ================= PRICING ================= -->
-  <section class="section section-alt" id="pricing">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Pricing</p>
-        <h2>What it costs. No surprises.</h2>
-        <p>
-          Flat rates, quoted before I start. Care plans are month-to-month —
-          cancel whenever. On-site travel is included within the OKC metro.
+          Flat prices, listed before you call. If a job doesn't fit one of these, ask — the answer is still flat.
         </p>
       </div>
 
       <div class="rates">
-        <div class="rate-group">
-          <p class="rate-title">Business — managed IT</p>
-
-          <div class="rate featured">
-            <div>
-              <p class="rate-name">
-                Managed IT <span class="rate-opt">· per user, per month</span>
-              </p>
-              <p class="rate-desc">
-                Every person and device on your team: Microsoft 365 or Google
-                Workspace admin, patching, antivirus, backup monitoring, Wi-Fi,
-                printers, and help when something breaks. Two or more users.
-              </p>
-            </div>
-            <p class="rate-price">
-              $99<span>per user / month</span>
-            </p>
+        {groups.map((group) => (
+          <div class="rate-group">
+            <p class="rate-title">{group.label}</p>
+            {group.items.map((service) => (
+              <div class="rate">
+                <div>
+                  <p class="rate-name">{service.name}</p>
+                  <p class="rate-desc">{service.desc}</p>
+                </div>
+                <div class="rate-side">
+                  <p class="rate-price">{service.price}<span>{service.unit}</span></p>
+                  <a class="rate-book" href="#contact" data-service={service.book}>Book →</a>
+                </div>
+              </div>
+            ))}
           </div>
-
-          <div class="rate">
-            <div>
-              <p class="rate-name">
-                On-site visit <span class="rate-opt">· up to 90 minutes</span>
-              </p>
-              <p class="rate-desc">
-                A fix, a setup, or a new machine at your office. Travel included
-                within the OKC metro.
-              </p>
-            </div>
-            <p class="rate-price">
-              $149<span>one visit</span>
-            </p>
-          </div>
-
-          <div class="rate">
-            <div>
-              <p class="rate-name">Office network tune-up</p>
-              <p class="rate-desc">
-                Wi-Fi and network cleanup for an office: coverage, speed, and the
-                things quietly slowing everyone down.
-              </p>
-            </div>
-            <p class="rate-price">
-              $129<span>one visit</span>
-            </p>
-          </div>
-
-          <div class="rate">
-            <div>
-              <p class="rate-name">Security &amp; scam hardening</p>
-              <p class="rate-desc">
-                Accounts, updates, backups, and a simple plan for what to do if
-                something goes wrong.
-              </p>
-            </div>
-            <p class="rate-price">
-              $249<span>one visit</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="rate-group">
-          <p class="rate-title">Home &amp; family — care plans</p>
-
-          <div class="rate">
-            <div>
-              <p class="rate-name">
-                Essentials <span class="rate-opt">· one computer</span>
-              </p>
-              <p class="rate-desc">
-                Remote help during business hours, updates and tune-ups handled,
-                antivirus and backup monitoring.
-              </p>
-            </div>
-            <p class="rate-price">
-              $49<span>per month</span>
-            </p>
-          </div>
-
-          <div class="rate">
-            <div>
-              <p class="rate-name">
-                Family Care <span class="rate-opt">· up to 4 devices</span>
-              </p>
-              <p class="rate-desc">
-                Everything in Essentials, plus phones and tablets for the whole
-                household.
-              </p>
-            </div>
-            <p class="rate-price">
-              $59<span>per month</span>
-            </p>
-          </div>
-
-          <div class="rate">
-            <div>
-              <p class="rate-name">
-                Senior Peace of Mind <span class="rate-opt">· whole household</span>
-              </p>
-              <p class="rate-desc">
-                Unlimited devices, one in-home visit every month, scam protection
-                set up and watched, and family members can call on your behalf.
-              </p>
-            </div>
-            <p class="rate-price">
-              $179<span>per month</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="rate-group">
-          <p class="rate-title">One-time help</p>
-
-          <div class="rate">
-            <div>
-              <p class="rate-name">
-                Remote Quick Fix <span class="rate-opt">· up to 45 minutes</span>
-              </p>
-              <p class="rate-desc">
-                One problem, one session, screen-shared so you watch everything I
-                do.
-              </p>
-            </div>
-            <p class="rate-price">
-              $79<span>one session</span>
-            </p>
-          </div>
-
-          <div class="rate">
-            <div>
-              <p class="rate-name">
-                Setup &amp; Optimize <span class="rate-opt">· up to 90 minutes</span>
-              </p>
-              <p class="rate-desc">
-                A new computer or phone set up right: data transferred, accounts
-                signed in, security basics applied.
-              </p>
-            </div>
-            <p class="rate-price">
-              $149<span>one visit</span>
-            </p>
-          </div>
-
-          <div class="rate">
-            <div>
-              <p class="rate-name">Home network tune-up</p>
-              <p class="rate-desc">
-                Wi-Fi that reaches the back bedroom: router placement, settings,
-                and a whole-house coverage check.
-              </p>
-            </div>
-            <p class="rate-price">
-              $129<span>one visit</span>
-            </p>
-          </div>
-        </div>
+        ))}
       </div>
 
       <p class="rate-note">
-        <strong>Not sure which one?</strong> Call and I'll tell you — that
-        conversation is free. If a job doesn't fit these rates, you'll get a
-        flat quote before I start, not a surprise later.
+        <strong>Something else?</strong> That's fine. Send what's actually going on and I'll tell you whether it's something I take on, what it'll cost, or who to call instead.
       </p>
     </div>
   </section>
 
-  <!-- ================= HOW IT WORKS ================= -->
-  <section class="section">
-    <div class="container">
+  <section class="section section-alt" id="how">
+    <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">How it works</p>
-        <h2>Three steps, no runaround</h2>
+        <h2>Three steps, no mystery.</h2>
+        <p>No intake forms, no account manager, no ticket number you'll never see again.</p>
       </div>
 
       <ol class="steps">
         <li>
-          <span class="num">Step 1</span>
-          <h3>Call or send a request</h3>
-          <p>
-            Call or text (405) 877-2223, use the form, or email. A real person
-            answers — me.
-          </p>
+          <span class="num">01</span>
+          <h3>You send the short version</h3>
+          <p>What's not working, what you've tried, and how to reach you. That's enough to start.</p>
         </li>
         <li>
-          <span class="num">Step 2</span>
-          <h3>We talk for a few minutes</h3>
-          <p>
-            You describe the problem. I'll tell you what I think it is and what
-            it costs. If it's not something I do, I'll say so.
-          </p>
+          <span class="num">02</span>
+          <h3>I come back with a plan and a price</h3>
+          <p>Flat, before any work begins. If it's not something I take on, you hear that too.</p>
         </li>
         <li>
-          <span class="num">Step 3</span>
-          <h3>I fix it, and you get the short version</h3>
-          <p>
-            Remote or on-site, whatever fits. Afterward you get a plain-English
-            note on what happened and how to keep it fixed. 30-day warranty on
-            the work.
-          </p>
+          <span class="num">03</span>
+          <h3>We fix it and explain it</h3>
+          <p>You know what was wrong and what changed. No surprise invoice, no jargon left behind.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- ================= ABOUT ================= -->
-  <section class="section">
-    <div class="container about-grid">
-      <div class="about-copy">
-        <p class="eyebrow">About</p>
-        <h2>The person you call when it's 4:50 on a Friday.</h2>
-        <p>
-          I've been doing IT for 18 years, mostly with small businesses and
-          people who'd rather not think about computers. I run SilverLink out of
-          Oklahoma City and I answer my own phone.
-        </p>
-        <p>
-          That's the whole point. You should know who you're talking to, know
-          what it costs before anything starts, and get a straight answer. If I
-          can't help you, I'll tell you and point you somewhere that can.
-        </p>
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Recent work</p>
+        <h2>From the bench, not a stock library.</h2>
+        <p>A short journal of actual jobs — the kind of work behind the services above.</p>
       </div>
 
-      <div>
-        <p class="side-label" style="margin-bottom: 1rem;">The basics</p>
-        <ul class="facts">
-          <li><span class="k">Experience</span><span class="v">18 years in IT</span></li>
-          <li><span class="k">Certifications</span><span class="v">CompTIA A+ &amp; Security+</span></li>
-          <li><span class="k">Google rating</span><span class="v">5.0</span></li>
-          <li><span class="k">Based in</span><span class="v">Oklahoma City</span></li>
-          <li>
-            <span class="k">Service area</span>
-            <span class="v">OKC metro · remote anywhere</span>
-          </li>
-        </ul>
+      <div class="work-list">
+        <article class="work-item">
+          <p class="work-label">IT Support · Setup &amp; Optimize</p>
+          <h3>The right PC, ready out of the box</h3>
+          <p>A customer needed a dependable home PC without the big-box markup. We picked a business-grade Dell mini inside her $250 hardware cap, set it up on Windows 11 Pro with her accounts and files in place, and shipped it ready to use — no setup weekend required.</p>
+        </article>
+
+        <article class="work-item">
+          <p class="work-label">IT Support · Remote support agreement</p>
+          <h3>Six months of backup</h3>
+          <p>A six-month remote IT support agreement for a client who wanted one number to call. Questions, fixes, and check-ins handled as they come up — no tickets disappearing into a call-center void, no re-explaining the setup to a stranger every time.</p>
+        </article>
+
+        <article class="work-item">
+          <p class="work-label">IT Support · Security Hardening</p>
+          <h3>Privacy scrub in five settings</h3>
+          <p>Our standing security routine for new support clients: data-broker exposure checked, then the five settings that make a person harder to find and harder to scam — locked in, and explained in words the client can repeat to a spouse at dinner.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= FAQ ================= -->
-  <section class="section section-alt">
-    <div class="container">
+  <section class="section section-alt" id="about">
+    <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Questions</p>
-        <h2>Answered before you ask</h2>
+        <p class="eyebrow">About</p>
+        <h2>Who's behind this</h2>
+        <p>The bench. Parts laid out in the order they came out, so they go back in the order they should.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            SilverLink exists for the people the tech giants leave on hold: the senior who just wants her email back, the family whose Wi-Fi dies every evening at homework time, the small office that can't afford an IT department.
+          </p>
+          <p>
+            Behind it is Matt Janway — a Tier III technical support specialist with 15+ years in IT: Tier III casework, DoD IT planning, and a decade in telecom, now pointed at homes and small businesses across Oklahoma City. In his current Tier III role he holds a 94% first-call resolution rate and a 4.8/5 customer satisfaction score — the same standard applies to every SilverLink job.
+          </p>
+          <p>
+            The idea is simple: regular people and small businesses should get the same polish and protection the big companies get, without the contract, the call tree, or the jargon.
+          </p>
+          <p class="signature">Matt Janway · Owner</p>
+        </div>
+
+        <div>
+          <ul class="facts">
+            <li><span class="k">Role</span><span class="v">Tier III Support Specialist</span></li>
+            <li><span class="k">Experience</span><span class="v">15+ years in IT</span></li>
+            <li><span class="k">Certifications</span><span class="v">CompTIA A+, ITIL Foundation</span></li>
+            <li><span class="k">Current role</span><span class="v">94% first-call resolution</span></li>
+            <li><span class="k">Client satisfaction</span><span class="v">4.8/5</span></li>
+            <li><span class="k">Based in</span><span class="v">Oklahoma City, OK</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <p class="principle-label">01</p>
+          <h3>Flat prices, up front</h3>
+          <p>Every price on this page is the price. No hourly meter running while someone thinks, no surprise line items after the work is done.</p>
+        </div>
+        <div class="principle">
+          <p class="principle-label">02</p>
+          <h3>Plain English only</h3>
+          <p>If we can't explain it in words your neighbor would use, we haven't finished the job. You'll always know what we did and why.</p>
+        </div>
+        <div class="principle">
+          <p class="principle-label">03</p>
+          <h3>Patient with people</h3>
+          <p>Nobody was born knowing what a router is. Questions are part of the job, not an interruption of it — ask the same one three times, get the same friendly answer.</p>
+        </div>
+        <div class="principle">
+          <p class="principle-label">04</p>
+          <h3>Local &amp; accountable</h3>
+          <p>Oklahoma City based, remote-first, on-site when hands are needed. When you call SilverLink, you get SilverLink — not a call center reading a script.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="articles">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">From the tech desk</p>
+        <h2>Two guides worth reading.</h2>
+        <p>Plain explanations of the problems we see most often — no sales pitch attached.</p>
       </div>
 
       <div class="faq">
-        <details>
-          <summary>I'm not very tech-savvy. Is this for me?</summary>
-          <p>
-            Especially for you. Most of the people I help aren't IT people, and
-            that's the point. Everything is explained in plain English, and you
-            can stop a session whenever you want. If you can describe what's
-            wrong, I can usually fix it.
-          </p>
+        <details class="article">
+          <summary>
+            <span class="art-text">
+              <span class="art-kicker">{scam.kicker}</span>
+              <span class="art-title">{scam.title}</span>
+            </span>
+          </summary>
+          <div class="art-body">
+            <Fragment set:html={scam.body} />
+          </div>
         </details>
-        <details>
-          <summary>Do I have to bring my computer to you?</summary>
-          <p>
-            No. Most problems are handled over a secure screen-share while you
-            watch, or I come to you anywhere in the OKC metro. You don't haul
-            equipment to a shop or wait in line.
-          </p>
-        </details>
-        <details>
-          <summary>What does "per user" mean for business pricing?</summary>
-          <p>
-            It's $99 a month for each person on your team, and every device they
-            use is covered. No per-machine billing and no surprise invoices. If
-            someone leaves, you let me know and the count goes down.
-          </p>
-        </details>
-        <details>
-          <summary>Is remote help safe?</summary>
-          <p>
-            You see everything I do on your screen and stay in control — you can
-            end the session at any time. I only connect with your permission,
-            and only for the issue you asked about.
-          </p>
-        </details>
-        <details>
-          <summary>What are your hours and where do you work?</summary>
-          <p>
-            Monday–Friday, 9 AM–6 PM, and Saturday 10 AM–2 PM. On-site visits
-            cover the OKC metro; remote support works anywhere. Care-plan
-            members get first call on the schedule.
-          </p>
+
+        <details class="article">
+          <summary>
+            <span class="art-text">
+              <span class="art-kicker">{wifi.kicker}</span>
+              <span class="art-title">{wifi.title}</span>
+            </span>
+          </summary>
+          <div class="art-body">
+            <Fragment set:html={wifi.body} />
+          </div>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- ================= CTA ================= -->
-  <section class="cta">
-    <div class="container">
-      <h2>Something broken right now?</h2>
-      <a class="cta-phone" href="tel:+14058772223">(405) 877-2223</a>
-      <p>
-        Call or text — if it can be fixed remotely, I can usually start today.
-        On-site visits are available across the OKC metro.
-      </p>
-
-      <div class="actions">
-        <a class="btn btn-light" href="tel:+14058772223">Call or text</a>
-        <a class="btn btn-outline-light" href="/book/">Send a request</a>
+  <section class="section section-alt" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2>Tell us what you need</h2>
+        <p>
+          A computer that needs a friend, a Wi-Fi problem that won't quit, a website your business has been putting off — send the short version and we'll take it from there.
+        </p>
       </div>
 
-      <div class="cta-meta">
-        <span><strong>Hours:</strong> Mon–Fri 9–6, Sat 10–2</span>
-        <span><strong>Remote:</strong> anywhere</span>
-        <span><strong>On-site:</strong> OKC metro</span>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Prefer to talk?</h3>
+          <p>
+            Call or email directly and skip the form. Either way, a real person reads it — the same person who'll do the work. Replies usually land the same day.
+          </p>
+
+          <div class="contact-line">
+            <span class="label">Phone</span>
+            <a href="tel:+14058772223">(405) 877-2223</a>
+          </div>
+          <div class="contact-line">
+            <span class="label">Email</span>
+            <a href="mailto:silverlinkok@gmail.com">silverlinkok@gmail.com</a>
+          </div>
+          <div class="contact-line">
+            <span class="label">Based in</span>
+            <span>Oklahoma City, Oklahoma — remote-first, on-site across the metro</span>
+          </div>
+          <div class="contact-line">
+            <span class="label">Online</span>
+            <a href="https://silverlinkok.com">silverlinkok.com</a>
+          </div>
+
+          <ol class="next-steps">
+            <li><strong>Send it.</strong> The short version is enough.</li>
+            <li><strong>We reply the same day.</strong> A real person, with a plan and a price.</li>
+            <li><strong>We fix it.</strong> You know what was wrong and what changed.</li>
+          </ol>
+        </div>
+
+        <RequestForm />
       </div>
     </div>
   </section>
 </BaseLayout>
+

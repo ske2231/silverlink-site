@@ -1,23 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import RequestForm from "../components/RequestForm.astro";
 
-const title = "Book a Walkthrough or Get Tech Help | SilverLink";
+const title = "Request Help | SilverLink — Oklahoma City IT support";
 const description =
-  "Request a video walkthrough or friendly tech help from SilverLink. Call or text (405) 877-2223, email mk@silverlinkok.com, or send a request online.";
+  "Tell SilverLink what you need. Call or text (405) 877-2223, email silverlinkok@gmail.com, or send a request online. Flat prices, posted, plain English.";
 ---
 
-<BaseLayout title={title} description={description} active="book">
+<BaseLayout title={title} description={description} active="book" path="/book/">
   <section class="page-head">
     <div class="container">
       <p class="eyebrow">Get started</p>
       <h1>Tell me <em>what's wrong.</em></h1>
       <p class="lede">
-        Call or text is fastest — (405) 877-2223. If you'd rather type it out,
-        the form takes about a minute and I'll reply the same day.
+        Call or text is fastest — (405) 877-2223. If you'd rather type it out, the form takes about a minute and I'll reply the same day.
       </p>
-      <div class="actions" style="margin-top: 2rem;">
+      <div class="actions">
         <a class="btn" href="tel:+14058772223">Call or text (405) 877-2223</a>
-        <a class="btn btn-ghost" href="mailto:mk@silverlinkok.com">Email me</a>
+        <a class="btn btn-ghost" href="mailto:silverlinkok@gmail.com">Email me</a>
       </div>
     </div>
   </section>
@@ -33,7 +33,7 @@ const description =
         </div>
         <div class="contact-line">
           <span class="label">Email</span>
-          <a href="mailto:mk@silverlinkok.com">mk@silverlinkok.com</a>
+          <a href="mailto:silverlinkok@gmail.com">silverlinkok@gmail.com</a>
         </div>
         <div class="contact-line">
           <span class="label">Hours</span>
@@ -51,12 +51,11 @@ const description =
           </span>
         </div>
 
-        <p class="small muted" style="margin-top: 1.5rem;">
-          Prefer to talk it through first? Call or text — we usually answer
-          same-day during business hours.
+        <p class="small muted contact-note">
+          Prefer to talk it through first? Call or text — we usually answer same-day during business hours.
         </p>
 
-        <h2 style="margin-top: 2.5rem;">What happens next</h2>
+        <h2>What happens next</h2>
         <ol class="next-steps">
           <li>
             <strong>I reply the same day.</strong> Usually within a few hours
@@ -73,79 +72,7 @@ const description =
         </ol>
       </div>
 
-      <form class="contact-form" id="booking-form" aria-label="Request service">
-        <h2>Request service</h2>
-        <p class="small muted" style="margin-bottom: 1.5rem;">
-          Fill this out and it opens your email app with everything filled in.
-          Nothing is stored on this site.
-        </p>
-
-        <div class="form-row">
-          <div class="field">
-            <label for="f-name">Your name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required />
-          </div>
-          <div class="field">
-            <label for="f-phone">Phone</label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" required />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required />
-        </div>
-
-        <div class="field">
-          <label for="f-package">What do you need?</label>
-          <select id="f-package" name="package">
-            <option value="Video walkthrough">Video walkthrough</option>
-            <option value="Business — monthly care plan">Business — monthly care plan</option>
-            <option value="Business — one-time visit">Business — one-time visit</option>
-            <option value="Home — monthly care plan">Home — monthly care plan</option>
-            <option value="Home — one-time help">Home — one-time help</option>
-            <option value="Not sure yet">Not sure yet — just have questions</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="f-msg">Tell me about it</label>
-          <textarea
-            id="f-msg"
-            name="message"
-            placeholder="Describe the issue, or the listing timeline and what you need…"
-          ></textarea>
-        </div>
-
-        <button class="btn" type="submit">Send request</button>
-        <p class="form-note">
-          Submitting opens your email app with the details filled in — just hit
-          send. Prefer to talk first? Call or text (405) 877-2223.
-        </p>
-      </form>
+      <RequestForm />
     </div>
   </section>
-
-  <script>
-    document.getElementById("booking-form")?.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const data = new FormData(e.target as HTMLFormElement);
-      const lines = [
-        "New request from silverlinkok.com",
-        "",
-        "Name: " + (data.get("name") || ""),
-        "Phone: " + (data.get("phone") || ""),
-        "Email: " + (data.get("email") || ""),
-        "Need: " + (data.get("package") || ""),
-        "",
-        "Details:",
-        data.get("message") || "(none)",
-      ];
-      const subject = encodeURIComponent(
-        "Website request — " + (data.get("name") || "new lead")
-      );
-      const body = encodeURIComponent(lines.join("\n"));
-      window.location.href = "mailto:mk@silverlinkok.com?subject=" + subject + "&body=" + body;
-    });
-  </script>
 </BaseLayout>
