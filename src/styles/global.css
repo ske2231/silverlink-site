@@ -1588,3 +1588,42 @@ hr {
     padding-top: 0;
   }
 }
+
+/* ---------- Thank-you page ---------- */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: #fff;
+}
+
+.warm {
+  font-style: italic;
+  color: var(--accent-ink);
+}
+
+.footer-bottom a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 2px;
+}
+
+.footer-bottom a:hover {
+  color: var(--accent-ink);
+  text-decoration-color: var(--accent);
+}

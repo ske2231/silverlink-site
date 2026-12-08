@@ -8,9 +8,10 @@ interface Props {
   description: string;
   active?: "home" | "walkthroughs" | "it" | "book";
   path?: string;
+  noindex?: boolean;
 }
 
-const { title, description, active, path = "/" } = Astro.props;
+const { title, description, active, path = "/", noindex = false } = Astro.props;
 
 const schema = {
   "@context": "https://schema.org",
@@ -117,6 +118,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : null}
     <link rel="canonical" href={`https://silverlinkok.com${path}`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#f7f5f0" />
@@ -126,7 +128,9 @@ const schema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={`https://silverlinkok.com${path}`} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://silverlinkok.com/images/og-share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://silverlinkok.com/images/og-share.jpg" />
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
