@@ -1,33 +1,111 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = "IT Support — SilverLink OKC";
-const description = "Friendly IT support for businesses, families & seniors in Oklahoma City. Remote or on-site. Call (405) 877-2223.";
+const title = "IT Support in Oklahoma City | SilverLink";
+const description =
+  "IT support for small businesses, families, and seniors in Oklahoma City. Managed IT from $99 per user per month, home care from $49, one-time fixes from $79. Remote or on-site.";
 ---
 
 <BaseLayout title={title} description={description} active="it">
-  <section class="photo-hero photo-hero--short">
-    <div class="ph-bg" aria-hidden="true">
-      <img src="/images/it-hero.webp" alt="" fetchpriority="high" />
-    </div>
-    <div class="ph-shade" aria-hidden="true"></div>
-    <div class="wrap">
-      <span class="eyebrow">One sec…</span>
-      <h1>Our IT support page <span class="warm">has moved home.</span></h1>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">IT support</p>
+      <h1>IT support <em>in Oklahoma City.</em></h1>
       <p class="lede">
-        Everything — pricing, plans, booking — now lives on our main page.
-        Taking you there now, or
-        <a href="/" style="color: #ffe9d4; text-decoration: underline;">tap here</a>.
+        For small businesses, families, and seniors. Everything — services,
+        pricing, and booking — lives on the home page, so here's the short
+        version of what I handle and what it costs.
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-large" href="tel:+14058772223">Call (405) 877-2223</a>
-        <a class="btn btn-light" href="/">Go to the Home Page</a>
+      <div class="actions" style="margin-top: 2rem;">
+        <a class="btn" href="/#pricing">See full pricing</a>
+        <a class="btn btn-ghost" href="tel:+14058772223">Call (405) 877-2223</a>
       </div>
     </div>
   </section>
 
-  <meta http-equiv="refresh" content="3; url=/" />
-  <script is:inline>
-    setTimeout(function () { window.location.replace("/"); }, 3000);
-  </script>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Small businesses</p>
+        <h2>Your IT, handled.</h2>
+        <p class="muted">
+          One flat price per user covers the stuff that quietly costs you
+          workdays when it breaks.
+        </p>
+        <ul class="checklist">
+          <li>Managed IT for Microsoft 365 or Google Workspace</li>
+          <li>Wi-Fi, network, and printer setup and support</li>
+          <li>Patching, antivirus, and backup monitoring</li>
+          <li>Employee onboarding and offboarding</li>
+          <li>Security and scam protection for the office</li>
+          <li>Vendor wrangling — you deal with your work, not your tech</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="eyebrow">Families &amp; seniors</p>
+        <h2>Computers that work, and stay working.</h2>
+        <p class="muted">
+          Patient help in plain English, over the screen or in your living room.
+        </p>
+        <ul class="checklist">
+          <li>New computer or phone setup with data transferred</li>
+          <li>Virus and malware removal</li>
+          <li>Wi-Fi tuning so the whole house is covered</li>
+          <li>Smart home, cameras, and printers</li>
+          <li>Backup checks on family photos and documents</li>
+          <li>Scam and fraud protection, set up and watched</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Before you call</p>
+        <h2>What to have ready</h2>
+        <p class="muted">
+          Having these ready makes the first call short — and the fix faster.
+        </p>
+        <ul class="checklist">
+          <li>The device: make and model, or the computer name</li>
+          <li>What's happening, in your own words</li>
+          <li>When it started, and anything that changed just before</li>
+          <li>Any error message, or a screenshot if you have one</li>
+          <li>The email or username you use on that machine</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="eyebrow">Just talk</p>
+        <h2>Call or text.</h2>
+        <a class="side-phone" href="tel:+14058772223">(405) 877-2223</a>
+        <p class="muted">
+          Monday–Friday, 9 AM–6 PM, and Saturday 10 AM–2 PM. If it can be fixed
+          remotely, I can usually start the same day.
+        </p>
+        <div class="actions">
+          <a class="btn" href="tel:+14058772223">Call or text</a>
+          <a class="btn btn-ghost" href="/book/">Send a request</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Have a problem? Start with a call.</h2>
+      <a class="cta-phone" href="tel:+14058772223">(405) 877-2223</a>
+      <p>
+        Tell me what's going on and I'll tell you what it costs before anything
+        starts. If it's not something I do, I'll say so and point you somewhere
+        that can help.
+      </p>
+      <div class="actions">
+        <a class="btn btn-light" href="tel:+14058772223">Call or text</a>
+        <a class="btn btn-outline-light" href="/book/">Send a request</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

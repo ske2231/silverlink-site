@@ -1,0 +1,59 @@
+---
+interface Props {
+  active?: "home" | "walkthroughs" | "book" | "it";
+}
+
+const { active } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/" aria-label="SilverLink home">
+      SilverLink<span class="dot">.</span>
+    </a>
+
+    <button
+      class="menu-btn"
+      id="menu-btn"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="main-nav"
+    >
+      Menu
+    </button>
+
+    <nav class="nav" id="main-nav" aria-label="Primary">
+      <a href="/" aria-current={active === "home" ? "page" : undefined}>IT Support</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/walkthroughs/" aria-current={active === "walkthroughs" ? "page" : undefined}>
+        Walkthroughs
+      </a>
+      <a href="/book/" aria-current={active === "book" ? "page" : undefined}>Book</a>
+    </nav>
+
+    <div class="header-right">
+      <a class="phone-link" href="tel:+14058772223">(405) 877-2223</a>
+      <a class="btn btn-sm" href="/book/">Get Help</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("menu-btn");
+  const nav = document.getElementById("main-nav");
+
+  btn?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+
+  // Close the menu after choosing a destination.
+  nav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav?.classList.remove("open");
+      btn?.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>

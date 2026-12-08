@@ -1,10 +1,19 @@
-# SilverLink — Realtor Video Walkthroughs
+# SilverLink
 
-Marketing site for SilverLink's realtor video-walkthrough service (Oklahoma City, OK).
+Marketing site for SilverLink LLC — IT support for small businesses, families, and seniors in Oklahoma City, plus video listing walkthroughs for realtors.
 
 - **Framework:** Astro 4 (static output)
-- **Hosting:** Vercel — deploys automatically from `main`
-- **Contact:** mk@silverlinkok.com · (405) 877-2223
+- **Hosting:** Deploys automatically from `main`
+
+## Pages
+
+- `/` — home: who it's for, full rate sheet, how it works, about, FAQ
+- `/walkthroughs/` — video listing walkthroughs (sample video, pricing, FAQ)
+- `/it-support/` — short overview of IT support services
+- `/book/` — request form (opens the visitor's email app via `mailto:`, no backend)
+- `/local-ai/` — the local AI training product
+
+**Contact:** mk@silverlinkok.com · (405) 877-2223
 
 ## Develop
 

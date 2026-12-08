@@ -2,99 +2,127 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const title = "Book a Walkthrough or Get Tech Help | SilverLink";
-const description = "Request a video walkthrough or friendly tech help from SilverLink. Call or text (405) 877-2223, email mk@silverlinkok.com, or send a request online.";
+const description =
+  "Request a video walkthrough or friendly tech help from SilverLink. Call or text (405) 877-2223, email mk@silverlinkok.com, or send a request online.";
 ---
 
 <BaseLayout title={title} description={description} active="book">
-  <!-- PHOTO HERO -->
-  <section class="photo-hero photo-hero--short">
-    <div class="ph-bg" aria-hidden="true">
-      <img src="/images/it-desk.webp" alt="" fetchpriority="high" />
-    </div>
-    <div class="ph-shade" aria-hidden="true"></div>
-    <div class="wrap">
-      <span class="eyebrow">Get started</span>
-      <h1>Book a walkthrough <span class="warm">or get tech help.</span></h1>
-      <p class="lede">Tell us what you need — a human (MK) will get back to you.</p>
-      <div class="hero-actions">
-        <a class="btn btn-light" href="tel:+14058772223">Call (405) 877-2223</a>
-        <a class="btn btn-light" href="mailto:mk@silverlinkok.com">mk@silverlinkok.com</a>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Get started</p>
+      <h1>Tell me <em>what's wrong.</em></h1>
+      <p class="lede">
+        Call or text is fastest — (405) 877-2223. If you'd rather type it out,
+        the form takes about a minute and I'll reply the same day.
+      </p>
+      <div class="actions" style="margin-top: 2rem;">
+        <a class="btn" href="tel:+14058772223">Call or text (405) 877-2223</a>
+        <a class="btn btn-ghost" href="mailto:mk@silverlinkok.com">Email me</a>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <h3>Talk to a human</h3>
-          <div class="contact-line"><span class="label">Phone</span><a href="tel:+14058772223">(405) 877-2223</a></div>
-          <div class="contact-line"><span class="label">Email</span><a href="mailto:mk@silverlinkok.com">mk@silverlinkok.com</a></div>
-          <div class="contact-line"><span class="label">Hours</span><span>Mon–Fri 9 AM–6 PM<br />Sat 10 AM–2 PM</span></div>
-          <div class="contact-line"><span class="label">Area</span><span>Oklahoma City metro (on-site)<br />All of Oklahoma (walkthroughs)<br />Anywhere (remote support)</span></div>
-          <p style="color: var(--muted); font-size: 0.95rem;">
-            Prefer to talk it through first? Call or text — we usually answer
-            same-day during business hours.
-          </p>
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>Talk to a human</h2>
+
+        <div class="contact-line">
+          <span class="label">Phone</span>
+          <a href="tel:+14058772223">(405) 877-2223</a>
         </div>
-        <form class="contact-form" id="booking-form" aria-label="Request service">
-          <h3>Request service</h3>
-          <p class="sub">Fill this out and it will open a pre-addressed email to us — nothing is stored on this site.</p>
-          <div class="form-row">
-            <div class="field">
-              <label for="f-name">Your name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required />
-            </div>
-            <div class="field">
-              <label for="f-phone">Phone</label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel" required />
-            </div>
-          </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required />
-          </div>
-          <div class="field">
-            <label for="f-address">Property address <span class="opt">(walkthroughs only)</span></label>
-            <input id="f-address" name="address" type="text" placeholder="e.g. 1234 Main St, Oklahoma City, OK" />
-          </div>
-          <div class="field">
-            <label for="f-package">I'm interested in</label>
-            <select id="f-package" name="package">
-              <optgroup label="Video walkthroughs">
-                <option value="Single Tour ($149)">Single Tour ($149)</option>
-                <option value="3-Tour Pack ($399)">3-Tour Pack ($399)</option>
-                <option value="Listing Partner ($499/mo)">Listing Partner ($499/mo)</option>
-              </optgroup>
-              <optgroup label="Business — monthly">
-                <option value="Business Care ($99/user/mo)">Business Care ($99/user/mo)</option>
-              </optgroup>
-              <optgroup label="Business — one-time">
-                <option value="Business on-site visit ($149)">Business on-site visit ($149)</option>
-                <option value="Office network tune-up ($129)">Office network tune-up ($129)</option>
-                <option value="Security hardening ($249)">Security hardening ($249)</option>
-              </optgroup>
-              <optgroup label="Home & seniors — monthly">
-                <option value="Essentials ($49/mo)">Essentials ($49/mo)</option>
-                <option value="Family Care ($59/mo)">Family Care ($59/mo)</option>
-                <option value="Senior Peace of Mind ($179/mo)">Senior Peace of Mind ($179/mo)</option>
-              </optgroup>
-              <optgroup label="Home — one-time">
-                <option value="Quick Fix ($79)">Quick Fix — remote session ($79)</option>
-                <option value="Setup & Optimize ($149)">Setup &amp; Optimize ($149)</option>
-                <option value="Network Tune-Up ($129)">Network Tune-Up ($129)</option>
-              </optgroup>
-              <option value="Not sure yet">Not sure yet — just have questions</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-msg">Anything we should know?</label>
-            <textarea id="f-msg" name="message" placeholder="Describe the tech issue, or the listing timeline…"></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit" style="width: 100%;">Send Request</button>
-          <p class="form-note">Submitting opens your email app with the details filled in — just hit send.</p>
-        </form>
+        <div class="contact-line">
+          <span class="label">Email</span>
+          <a href="mailto:mk@silverlinkok.com">mk@silverlinkok.com</a>
+        </div>
+        <div class="contact-line">
+          <span class="label">Hours</span>
+          <span>
+            Monday–Friday, 9 AM–6 PM<br />
+            Saturday, 10 AM–2 PM
+          </span>
+        </div>
+        <div class="contact-line">
+          <span class="label">Area</span>
+          <span>
+            Oklahoma City metro (on-site)<br />
+            All of Oklahoma (walkthroughs)<br />
+            Anywhere (remote support)
+          </span>
+        </div>
+
+        <p class="small muted" style="margin-top: 1.5rem;">
+          Prefer to talk it through first? Call or text — we usually answer
+          same-day during business hours.
+        </p>
+
+        <h2 style="margin-top: 2.5rem;">What happens next</h2>
+        <ol class="next-steps">
+          <li>
+            <strong>I reply the same day.</strong> Usually within a few hours
+            during business hours.
+          </li>
+          <li>
+            <strong>We talk for about 15 minutes.</strong> You describe the
+            problem, and I'll tell you what I think and what it costs.
+          </li>
+          <li>
+            <strong>You get a flat quote first.</strong> No work starts, and no
+            charge is made, until you say yes.
+          </li>
+        </ol>
       </div>
+
+      <form class="contact-form" id="booking-form" aria-label="Request service">
+        <h2>Request service</h2>
+        <p class="small muted" style="margin-bottom: 1.5rem;">
+          Fill this out and it opens your email app with everything filled in.
+          Nothing is stored on this site.
+        </p>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label for="f-package">What do you need?</label>
+          <select id="f-package" name="package">
+            <option value="Video walkthrough">Video walkthrough</option>
+            <option value="Business — monthly care plan">Business — monthly care plan</option>
+            <option value="Business — one-time visit">Business — one-time visit</option>
+            <option value="Home — monthly care plan">Home — monthly care plan</option>
+            <option value="Home — one-time help">Home — one-time help</option>
+            <option value="Not sure yet">Not sure yet — just have questions</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">Tell me about it</label>
+          <textarea
+            id="f-msg"
+            name="message"
+            placeholder="Describe the issue, or the listing timeline and what you need…"
+          ></textarea>
+        </div>
+
+        <button class="btn" type="submit">Send request</button>
+        <p class="form-note">
+          Submitting opens your email app with the details filled in — just hit
+          send. Prefer to talk first? Call or text (405) 877-2223.
+        </p>
+      </form>
     </div>
   </section>
 
@@ -103,18 +131,19 @@ const description = "Request a video walkthrough or friendly tech help from Silv
       e.preventDefault();
       const data = new FormData(e.target as HTMLFormElement);
       const lines = [
-        "New service request from silverlinkok.com",
+        "New request from silverlinkok.com",
         "",
         "Name: " + (data.get("name") || ""),
         "Phone: " + (data.get("phone") || ""),
         "Email: " + (data.get("email") || ""),
-        "Property: " + (data.get("address") || ""),
-        "Interested in: " + (data.get("package") || ""),
+        "Need: " + (data.get("package") || ""),
         "",
         "Details:",
         data.get("message") || "(none)",
       ];
-      const subject = encodeURIComponent("Website request — " + (data.get("name") || "new lead"));
+      const subject = encodeURIComponent(
+        "Website request — " + (data.get("name") || "new lead")
+      );
       const body = encodeURIComponent(lines.join("\n"));
       window.location.href = "mailto:mk@silverlinkok.com?subject=" + subject + "&body=" + body;
     });

@@ -1,0 +1,165 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Local AI, Made Clear | 22-Minute Training + Workbook";
+const description =
+  "A 22-minute training explaining how local AI actually works: models, files, quantization, runtimes, harnesses, and hardware. Comes with a printable workbook, 11 quick-check questions, and a cheat sheet.";
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Training · SilverLink</p>
+      <h1>Local AI, <em>made clear.</em></h1>
+      <p class="lede">
+        22 minutes, 11 chapters, plain English. What "local" really means, why
+        your model doesn't fit the way the video said it would, and how to test
+        a setup before you spend a dollar on hardware.
+      </p>
+      <p class="lead" style="margin-top: 1.5rem;">
+        Every chapter ends with one question so it sticks. The workbook has the
+        notes, the questions, the answer key, and a one-page cheat sheet you can
+        keep open while you work.
+      </p>
+      <div class="actions" style="margin-top: 2rem;">
+        <!--
+          Swap this for the live checkout link once the course is listed.
+          Until then the button emails for it.
+        -->
+        <a
+          class="btn"
+          href="mailto:mk@silverlinkok.com?subject=Local%20AI%20course%20%E2%80%94%20please%20send%20the%20checkout%20link"
+        >Get the course — $19</a>
+        <a class="btn btn-ghost" href="#inside">What's inside</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <p class="eyebrow">What it actually fixes</p>
+        <h2>You stop guessing.</h2>
+        <p>
+          Most local-AI advice is written for people who already know what a
+          runtime is. This starts where you are: what the model is, what the
+          runtime does, and which number actually predicts whether your setup
+          will work.
+        </p>
+        <p>
+          By the end you can name the parts, size a machine against your real
+          task, and test a rental before you buy anything.
+        </p>
+      </div>
+
+      <div>
+        <div class="price-block">
+          <p class="amount">$19</p>
+          <p class="cap">
+            Course + workbook. 22-minute video, 19-page workbook, cheat sheet,
+            and the rent-before-you-buy worksheet. Instant download, 30-day
+            refund, no questions.
+          </p>
+        </div>
+        <p class="small muted">
+          Launch price while the course is new. I'll email you the checkout link
+          — usually within one business day.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="inside">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What's inside</p>
+        <h2>Four things, one after another</h2>
+        <p>No filler chapters. Each one ends with a question you have to answer.</p>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <strong>The 22-minute video</strong> — 11 chapters, captioned, with a
+          quick-check question after each one and markers so you can jump back.
+        </li>
+        <li>
+          <strong>The workbook (19 pages)</strong> — a notes page per chapter
+          with the key takeaway, the question with space to answer, and an
+          answer key with explanations.
+        </li>
+        <li>
+          <strong>The cheat sheet</strong> — one printable page: the chain, the
+          quantization table, the memory estimate, the runtime picker, and the
+          five checks.
+        </li>
+        <li>
+          <strong>The rent-before-you-buy worksheet</strong> — the table I use
+          before recommending any machine to a client.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow prose">
+      <p class="eyebrow">Who it's for</p>
+      <h2>If you've already tried and it didn't work.</h2>
+      <p>
+        People who downloaded a model and found it slower, bigger, or stranger
+        than the video promised. Small business owners who want private AI
+        without sending client data to a cloud account. Anyone who would rather
+        have someone local set it up — that's the other thing I do.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Straight answers</p>
+        <h2>The questions I get</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Do I need a GPU?</summary>
+          <p>
+            No. The course covers CPU-only setups and tells you where they stop
+            being usable.
+          </p>
+        </details>
+        <details>
+          <summary>Is this a sales pitch for one tool?</summary>
+          <p>
+            No. Six runtimes are compared, and the course tells you which to
+            start with.
+          </p>
+        </details>
+        <details>
+          <summary>Where does the material come from?</summary>
+          <p>
+            Public documentation from the projects themselves, plus the
+            independent beginner guide credited in the video and in the
+            workbook's sources page.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Want it set up instead?</h2>
+      <a class="cta-phone" href="tel:+14058772223">$199</a>
+      <p>
+        I'll set local AI up on your machine: runtime, model, context, a private
+        chat workspace, and a test with your own files. Oklahoma City on-site,
+        or remote anywhere.
+      </p>
+      <div class="actions">
+        <a class="btn btn-light" href="/book/">Book a session</a>
+        <a class="btn btn-outline-light" href="tel:+14058772223">Call (405) 877-2223</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
